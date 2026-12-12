@@ -1,7 +1,7 @@
 // Random's service worker: the app is a handful of static files, kept in cache
 // so that it opens offline. Network first, cache as a fallback.
 const CACHE = 'random-v6';
-const PRECACHE = ['/', '/app.css', '/app.js', '/inkrr/inkrr.css', '/inkrr-js/index.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+const PRECACHE = ['/', '/app.css', '/app.js', '/inkrr/inkrr.css', '/inkrr-js/index.js', '/manifest.webmanifest', '/icons/icon-192.png?v=2', '/icons/icon-512.png?v=2'];
 const TIMEOUT_MS = 3000;
 
 self.addEventListener('install', (e) => {
