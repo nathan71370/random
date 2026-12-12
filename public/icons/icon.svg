@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#000"/>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)">
+    <!-- die showing five -->
+    <rect x="106" y="106" width="300" height="300" rx="64" fill="#fff"/>
+    <circle cx="182" cy="182" r="28" fill="#000"/>
+    <circle cx="330" cy="182" r="28" fill="#000"/>
+    <circle cx="256" cy="256" r="28" fill="#000"/>
+    <circle cx="182" cy="330" r="28" fill="#000"/>
+    <!-- the sticker takes the place of the last pip -->
+    <g transform="translate(336 336) rotate(-7)"><rect x="-50" y="-50" width="100" height="100" rx="25" fill="#f5b921"/></g>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+# Random behind Traefik: no published port, Traefik routes the hostname to the container.
+#
+#   RANDOM_HOST=random.example.com docker compose -f compose.traefik.yaml up -d
+#
+# Settings (in a .env file next to this one, or in the environment):
+#   RANDOM_HOST          required, the hostname to serve
+#   TRAEFIK_NETWORK      Traefik's external Docker network (default: traefik)
+#   TRAEFIK_ENTRYPOINT   HTTPS entrypoint (default: websecure)
+services:
+  random:
+    image: ghcr.io/nathan71370/random:latest
+    container_name: random
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 64
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${TRAEFIK_NETWORK:-traefik}"
+      - "traefik.http.routers.random.rule=Host(`${RANDOM_HOST:?Set RANDOM_HOST, the hostname for Random}`)"
+      - "traefik.http.routers.random.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.random.tls=true"
+      # If your Traefik gets its certificates from a resolver (Let's Encrypt…), uncomment and name it:
+      # - "traefik.http.routers.random.tls.certresolver=letsencrypt"
+      - "traefik.http.services.random.loadbalancer.server.port=3000"
+
+networks:
+  traefik:
+    external: true
+    name: "${TRAEFIK_NETWORK:-traefik}"

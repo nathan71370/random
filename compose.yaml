@@ -1,0 +1,20 @@
+# Random, the simplest way: one container, the prebuilt image, port 3000.
+#
+#   docker compose up -d      then http://localhost:3000
+#
+# Random keeps nothing on the server (no account, no database): it can be exposed as is.
+# Behind Traefik, use compose.traefik.yaml instead.
+services:
+  random:
+    image: ghcr.io/nathan71370/random:latest
+    container_name: random
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 64
+    ports:
+      - "${RANDOM_PORT:-3000}:3000"
