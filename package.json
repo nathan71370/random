@@ -9,7 +9,7 @@
     "check": "node --check server/index.js && node --check public/app.js && node --check public/sw.js"
   },
   "dependencies": {
-    "@azrodorza/inkrr": "^0.4.3"
+    "@azrodorza/inkrr": "^0.6.1"
   },
   "engines": {
     "node": ">=22"
